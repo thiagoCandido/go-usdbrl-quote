@@ -1,0 +1,11 @@
+services:
+  server:
+    build: .
+    command: ["/app/server"]
+    ports:
+      - "8080:8080"
+  client:
+    build: .
+    depends_on:
+      - server
+    command: ["/app/client"]
